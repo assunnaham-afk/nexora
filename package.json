@@ -67,8 +67,7 @@
   "scripts": {
     "start": "craco start",
     "build": "craco build",
-    "test": "craco test",
-    "dist": "electron-builder"
+    "test": "craco test"
   },
   "browserslist": {
     "production": [
