@@ -1,4 +1,5 @@
 {
+  "main": "public/electron.js",
   "name": "nexora-frontend",
   "version": "0.1.0",
   "private": true,
