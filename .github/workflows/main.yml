@@ -24,7 +24,7 @@ jobs:
         run: npm install --legacy-peer-deps --no-package-lock
 
       - name: Copy entry file
-        run: copy public/electron.js build/
+        run: copy electron.js build/
 
       - name: Build and Package
         run: npx electron-builder --win
