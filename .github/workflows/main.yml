@@ -1,18 +1,40 @@
+
 name: Build and Package
-on: [push]
+
+on:
+  push:
+    branches:
+      - main
+
 jobs:
-build:
-runs-on: windows-latest
-steps:
-- name: Checkout code
-uses: actions/checkout@v3
-- name: Use Node.js
-uses: actions/setup-node@v3
-with:
-node-version: '18'
-- name: Install dependencies
-run: npm install --legacy-peer-deps
-- name: Copy entry file
-run: copy electron.js build/
-- name: Build and Package
-run: npx electron-builder --win
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Copy entry file
+        run: copy electron.js build/
+
+      - name: Build and Package
+        run: npx electron-builder --win
+
+      - name: Upload Windows Installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: Windows-Installer
+          path: |
+            dist/*.exe
+            dist/*.msi
+          if-no-files-found: warn
+
