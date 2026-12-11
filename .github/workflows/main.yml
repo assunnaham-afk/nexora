@@ -18,15 +18,18 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '18'
-          cache: npm
 
       - name: Install dependencies
         run: npm install --legacy-peer-deps --no-package-lock
 
       - name: Copy entry file
-        run: mkdir -p build && cp electron.js build/
+        run: |
+          New-Item -ItemType Directory -Force -Path build
+          Copy-Item electron.js build/
 
       - name: Build and Package
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
         run: npx electron-builder --win
 
       - name: Upload Windows Installer
@@ -37,4 +40,5 @@ jobs:
             dist/*.exe
             dist/*.msi
           if-no-files-found: warn
+
 
